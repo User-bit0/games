@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2D 斯诺克 · HTML版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="game-wrap" id="gameWrap">
+      <canvas id="game" width="1280" height="760" aria-label="2D斯诺克游戏画面"></canvas>
+
+      <section id="menu" class="menu-panel">
+        <h1>2D 斯诺克</h1>
+        <p class="sub">选择游戏模式</p>
+
+        <div class="choice-grid">
+          <button class="choice selected" data-mode="practice">练习模式<br><small>碰撞前白线 + 被击球路线</small></button>
+          <button class="choice" data-mode="match">实战模式<br><small>不显示预计线路</small></button>
+          <button class="choice selected" data-opponent="pvp">PVP 双人对战</button>
+          <button class="choice" data-opponent="pve">PVE 对战电脑</button>
+        </div>
+
+        <button id="startBtn" class="start-btn">开始比赛</button>
+        <p class="note">规则：采用当前版本中的斯诺克核心计分/回合/犯规/彩球复位流程；Foul and a Miss、Free Ball、Touching Ball 等裁判判定规则不在本 2D 引擎内。</p>
+      </section>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </div>
+
+    <div class="below-hint">
+      鼠标瞄准 · 按住左键蓄力 · 松开发杆 · 2–7 指定彩球 · M 返回菜单 · R 重开 · ESC 暂停/继续
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

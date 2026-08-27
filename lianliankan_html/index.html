@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#eef3f8" />
+  <title>连连看</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="menuScreen" class="screen active" aria-label="主界面">
+      <div class="menu-shell">
+        <div class="top-actions">
+          <button id="menuFullscreenBtn" class="btn btn-slate small">全屏</button>
+        </div>
+        <h1>连 连 看</h1>
+        <p class="subtitle">相同图案，最多两次转弯即可消除</p>
+
+        <section class="card menu-card">
+          <h2>选择难度</h2>
+          <div id="difficultyChoices" class="difficulty-grid"></div>
+          <button id="startBtn" class="btn btn-primary start-btn">开始游戏</button>
+
+          <div class="rules">
+            <strong>玩法说明</strong>
+            <p>① 点击两个相同图案；连线不超过两次转弯即可消除。</p>
+            <p>② 连线可以穿过空白格，也可以绕到棋盘外侧。</p>
+            <p>③ 消除全部图案即获胜；倒计时结束则失败。</p>
+            <p>④ 无可消除组合时会自动洗牌。</p>
+            <p class="shortcuts">快捷键：H 提示　S 洗牌　空格 暂停　R 重开　F11 全屏　Esc 退出全屏/返回</p>
+          </div>
+        </section>
+
+        <div id="highScoreLine" class="highscores"></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen" aria-label="游戏界面">
+      <div class="game-shell">
+        <section class="top-panel card">
+          <div class="summary-row">
+            <div class="summary-left">
+              <div id="difficultyLabel" class="difficulty-label">难度：普通</div>
+              <div id="statusText" class="status-text">请选择两个相同图案</div>
+            </div>
+            <div class="info-group">
+              <div class="info-box"><span>剩余</span><strong id="remainValue">0</strong></div>
+              <div class="info-box"><span>时间</span><strong id="timeValue">00:00</strong></div>
+              <div class="info-box"><span>得分</span><strong id="scoreValue">0</strong></div>
+            </div>
+          </div>
+          <div class="controls-row">
+            <button id="hintBtn" class="btn btn-blue">提示 ×0</button>
+            <button id="shuffleBtn" class="btn btn-purple">洗牌 ×0</button>
+            <button id="pauseBtn" class="btn btn-amber">暂停</button>
+            <button id="fullscreenBtn" class="btn btn-steel">全屏</button>
+            <button id="restartBtn" class="btn btn-slate">重开</button>
+            <button id="backBtn" class="btn btn-gray">返回</button>
+          </div>
+        </section>
+
+        <section id="boardHolder" class="board-holder card">
+          <canvas id="boardCanvas"></canvas>
+          <div id="pauseOverlay" class="pause-overlay hidden" aria-hidden="true">
+            <div class="pause-title">游戏已暂停</div>
+            <div class="pause-sub">按空格键或点击“继续”</div>
+          </div>
+          <div id="toast" class="toast hidden"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="resultTitle">挑战成功</h2>
+      <div id="resultMessage" class="modal-message"></div>
+      <div class="modal-actions">
+        <button id="playAgainBtn" class="btn btn-primary">再来一局</button>
+        <button id="modalMenuBtn" class="btn btn-gray">返回主界面</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

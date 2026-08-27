@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>领地骰子争霸｜古风山河棋局</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="coverScreen" class="screen active">
+      <div class="cover-layout">
+        <section class="cover-art frame-paper" aria-label="古风山河封面">
+          <div class="sun"></div>
+          <div class="mountain mountain-a"></div>
+          <div class="mountain mountain-b"></div>
+          <div class="mountain mountain-c"></div>
+
+          <div class="scroll-title">
+            <div class="scroll-rod left"></div>
+            <div class="scroll-rod right"></div>
+            <h1>领地骰子争霸</h1>
+            <p>山河为局 · 一掷定疆</p>
+          </div>
+
+          <div class="mini-board" aria-hidden="true">
+            <div class="mini-red"></div>
+            <div class="mini-blue"></div>
+            <div class="mini-frontier"></div>
+          </div>
+
+          <div class="seal seal-a">甲</div>
+          <div class="seal seal-b">乙</div>
+          <div class="ancient-die die-a">2</div>
+          <div class="ancient-die die-b">4</div>
+          <div class="cover-motto">投骰定势 · 纵横山河</div>
+        </section>
+
+        <aside class="setup-panel paper-panel">
+          <h2>开局设定</h2>
+          <div class="gold-line"></div>
+
+          <label class="section-label">游戏模式</label>
+          <div class="segmented two">
+            <button class="choice-btn red" data-mode="PVP">PVP 双人</button>
+            <button class="choice-btn blue selected" data-mode="PVE">PVE 人机</button>
+          </div>
+
+          <label class="section-label">游戏难度（仅 PVE）</label>
+          <div class="segmented three" id="levelButtons">
+            <button class="choice-btn green" data-level="简单">简单</button>
+            <button class="choice-btn amber selected" data-level="普通">普通</button>
+            <button class="choice-btn danger" data-level="困难">困难</button>
+          </div>
+
+          <label class="section-label" for="sizeInput">棋盘边长（8～30）</label>
+          <input id="sizeInput" class="size-input" type="number" min="8" max="30" step="1" value="16" />
+
+          <div class="info-card small-copy">
+            古风封面采用水墨山河、卷轴牌匾、朱砂印章和木质棋盘。<br />
+            PVE 中玩家为甲方，电脑为乙方。
+          </div>
+
+          <button id="startBtn" class="main-btn red">开始游戏</button>
+          <button id="rulesBtn" class="main-btn blue">游戏说明</button>
+          <button id="exitBtn" class="main-btn muted">退出</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-wrap">
+        <header class="game-header">
+          <h1>领地骰子争霸</h1>
+          <div id="turnBadge" class="turn-badge red">甲方回合</div>
+        </header>
+
+        <div class="game-columns">
+          <div class="board-shell">
+            <canvas id="boardCanvas" width="728" height="728" aria-label="领地棋盘"></canvas>
+          </div>
+
+          <aside class="side-panel paper-panel">
+            <h2>本局信息</h2>
+            <div class="gold-line"></div>
+
+            <div class="info-card">
+              <div id="statusText" class="status-line"></div>
+              <div id="diceText" class="dice-line">尚未掷骰子</div>
+              <div id="hintText" class="hint-line"></div>
+            </div>
+
+            <div id="scoreText" class="score-line"></div>
+
+            <div class="button-row">
+              <button id="rollBtn" class="main-btn red">掷骰子</button>
+              <button id="resignBtn" class="main-btn steel">当前玩家认输</button>
+            </div>
+
+            <label class="section-label" for="dimensionSelect">矩形尺寸</label>
+            <select id="dimensionSelect" class="select-control"></select>
+            <button id="rotateBtn" class="main-btn blue" disabled>长宽互换（空格）</button>
+
+            <div id="difficultyRow" class="difficulty-row">
+              <span>电脑难度</span>
+              <select id="difficultySelect" class="select-control compact">
+                <option>简单</option>
+                <option selected>普通</option>
+                <option>困难</option>
+              </select>
+            </div>
+
+            <div id="metaCard" class="info-card meta-card"></div>
+
+            <div class="bottom-actions">
+              <button id="restartBtn" class="main-btn navy">重新开始</button>
+              <button id="backBtn" class="main-btn muted">返回封面</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="settlementScreen" class="screen">
+      <div class="game-wrap">
+        <header class="game-header">
+          <h1>本局结算</h1>
+          <div id="winnerBadge" class="turn-badge muted">双方平局</div>
+        </header>
+
+        <div class="game-columns">
+          <div class="board-shell">
+            <canvas id="settlementCanvas" width="728" height="728" aria-label="结算棋盘"></canvas>
+          </div>
+
+          <aside class="side-panel paper-panel settlement-panel">
+            <h2 id="winnerTitle">双方平局</h2>
+            <p id="finishReason" class="hint-line"></p>
+
+            <div id="statsCard" class="info-card stats-card"></div>
+            <div id="settlementMeta" class="info-card meta-card"></div>
+
+            <div class="settlement-actions">
+              <button id="againBtn" class="main-btn red">再来一局</button>
+              <div class="button-row">
+                <button id="settlementBackBtn" class="main-btn blue">返回封面</button>
+                <button id="settlementExitBtn" class="main-btn muted">退出游戏</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rulesModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-title">游戏说明</div>
+      <div class="rules-content">
+        <h3>一、目标</h3>
+        <p>双方通过骰子矩形占领棋盘。认输方直接失败；无法继续占领时，实际占格较多的一方获胜。</p>
+        <h3>二、起点</h3>
+        <p>甲方从左下角开始，乙方从右上角开始。</p>
+        <h3>三、掷骰子</h3>
+        <p>每回合掷两个六面骰子，点数作为矩形长宽。例如 2 和 4 可以使用 2×4 或 4×2。</p>
+        <h3>四、合法条件</h3>
+        <p>新矩形必须全部为空，并与本方领地通过上下左右至少一边连接，斜角接触不算。</p>
+        <h3>五、缩小</h3>
+        <p>只有原始尺寸及旋转方向都无处可放时，才允许缩小。2 和 4 可以缩小为 1×3、1×4、2×2 等，不能变成 1×5 或 3×3。</p>
+        <h3>六、操作</h3>
+        <p>每个绿色圆点对应一个合法矩形。悬停显示浅色预览，点击圆点完成占领。空格键或 R 键旋转 90°。</p>
+        <h3>七、结束</h3>
+        <p>一方可认输。每次落子后，如果对方连 1×1 都无法继续占领，立即结算，不要求填满棋盘；剩余空格不归属任何一方。</p>
+        <h3>八、难度</h3>
+        <p>简单：随机落子。<br />普通：考虑面积、中心和扩张空间。<br />困难：模拟候选走法并优先封锁玩家。</p>
+      </div>
+      <button id="closeRulesBtn" class="main-btn red">关闭</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
